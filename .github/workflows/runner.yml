@@ -21,8 +21,6 @@ jobs:
         with:
           path: ~/openvpn-debs
           key: ${{ runner.os }}-openvpn-debs-v2
-      - name: Force Test Failure
-        run: exit 1
 
       - name: Run Task Script
         run: bash run_all2.sh
