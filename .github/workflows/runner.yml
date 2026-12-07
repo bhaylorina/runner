@@ -24,3 +24,14 @@ jobs:
 
       - name: Run Task Script
         run: bash run_all2.sh
+
+      - name: Send Telegram alert on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            -d "parse_mode=HTML" \
+            -d "text=❌ <b>Workflow Failed!</b>%0A<b>Repo:</b> ${{ github.repository }}%0A<b>Workflow:</b> ${{ github.workflow }}%0A<b>Logs:</b> <a href=\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\">Open Run</a>"
